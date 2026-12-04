@@ -31,7 +31,7 @@ jobs:
         run: docker run -d -p 8080:80 --name demo-cicd-container demo-cicd:latest
 
       - name: Show Running Containers
-        run: Invoke-WebRequest http://localhost:8080
+        run: curl -f http://localhost:8080
 
         
 

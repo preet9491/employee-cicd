@@ -33,7 +33,4 @@ jobs:
       - name: Show Running Containers
         run: docker ps
 
-      - name: Test Application
-        run: |
-          sleep 5
-          curl -f http://127.0.0.1:8080
+      

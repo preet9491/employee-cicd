@@ -1,5 +1,4 @@
-
-name: Docker CI-CD
+name: Demo CICD Pipeline
 
 on:
   push:
@@ -7,26 +6,36 @@ on:
       - main
 
 jobs:
-  build-and-run:
-    runs-on: ubuntu-latest
+  build:
+    runs-on: self-hosted
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v3
 
-      - name: Setup Docker
+      - name: Check Docker Version
         run: docker --version
 
       - name: Build Docker Image
-        run: docker build -t my-flask-app .
+        run: docker build -t demo-cicd:latest .
+
+      - name: Stop Old Container
+        run: docker stop demo-cicd-container
+        continue-on-error: true
+
+      - name: Remove Old Container
+        run: docker rm demo-cicd-container
+        continue-on-error: true
 
       - name: Run Docker Container
-        run: docker run -d -p 5000:5000 --name my-container my-flask-app
+        run: docker run -d -p 8080:80 --name demo-cicd-container demo-cicd:latest
 
-      - name: Check Running Container
+      - name: Wait for Container Start
+        run: timeout /t 10
+
+      - name: Show Running Containers
         run: docker ps
 
       - name: Test Application
         run: |
-          sleep 5
-          curl http://localhost:5000
+          Invoke-WebRequest http://localhost:8080

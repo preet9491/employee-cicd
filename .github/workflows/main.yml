@@ -35,4 +35,4 @@ jobs:
 
       - name: Test Application
         run: |
-          curl http://localhost:8080
+          curl -v http://localhost:8080

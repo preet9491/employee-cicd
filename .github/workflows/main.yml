@@ -35,4 +35,4 @@ jobs:
 
       - name: Test Application
         run: |
-          Invoke-WebRequest http://localhost:8080
+          curl http://localhost:8080
